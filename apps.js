@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   /* Mailadressen, som ønskesedler sendes til. Send-knappen er skjult, indtil MAIL_READY er true (når adressen kan modtage post). */
-  const MAIL_TO = 'lasse@wifihuset.dk', MAIL_READY = false;
+  const MAIL_TO = 'lasse@wifihuset.dk', MAIL_READY = true;
 
   const I18N = window.WH_I18N || { lang: 'da', t: s => s };
   const T = s => I18N.t(s);

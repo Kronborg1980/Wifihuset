@@ -70,7 +70,7 @@ Siden findes på dansk og engelsk på de samme adresser. `i18n.js` vælger sprog
 
 `apps.html` er fanen, hvor besøgende vælger udstyr og design, ser appen på en telefon og sender en ønskeseddel. Filerne er `apps.css`, `apps.js`, `apps-data.js` (mærker) og `apps-en.js` (engelsk).
 
-- **Modtagermail:** `lasse@wifihuset.dk` står i `MAIL_TO` øverst i `apps.js`. Sæt `MAIL_READY = true`, når adressen kan modtage post. Indtil da er send-knappen skjult, og sedlen kan kun kopieres.
+- **Modtagermail:** `lasse@wifihuset.dk` står i `MAIL_TO` øverst i `apps.js`. Adressen videresendes gennem ImprovMX (MX- og SPF-linjer hos Simply.com). Virker den ikke, så sæt `MAIL_READY = false`; så skjules send-knappen, og sedlen kan kun kopieres.
 - **Mærker:** hvert mærke i `apps-data.js` har et bogstav: `b` = koblingen findes i vores egne apps, `k` = kan kobles på, `p` = kan koste ekstra, `t` = tjekkes først. Forbehold står i `SA_NOTES` på dansk og engelsk. `SA_MORE` er mærker fra Home Assistants integrationsliste (december 2026).
 - **Easee:** det åbne API må ikke bruges kommercielt. Betalt arbejde kræver en partneraftale med Easee.
 - Tallene på telefonen er opdigtede og mærket som eksempel.
