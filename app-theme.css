@@ -117,3 +117,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .spare-box span{color:#a9bcc6}
 .spare-box em{font-style:normal;font-weight:800;color:var(--mint)}
 .spare-box:hover{border-color:var(--mint)}
+/* Seven menu items need room on small laptops and tablets */
+.nav-row nav a{white-space:nowrap}
+@media(min-width:801px) and (max-width:1080px){.nav-cta{display:none}.nav-row nav{gap:16px}}
+@media(min-width:801px) and (max-width:900px){.nav-row{gap:12px}.nav-row nav{gap:10px}}
