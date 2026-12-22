@@ -55,6 +55,13 @@ with sync_playwright() as p:
  page.goto(BASE+'/?preview=1',wait_until='networkidle');assert page.locator('#hero-title').inner_text()=='Min nye danske forside'
  assert page.locator('#featured img[src*="/photos/"]').count()==3
  page.goto(BASE,wait_until='networkidle');assert page.locator('#hero-title').inner_text()!='Min nye danske forside'
+ # Special-apps: valg, søgning, design og ønskeseddel.
+ page.goto(BASE+'/apps.html',wait_until='networkidle');assert page.locator('.sa-tile').count()==6
+ page.locator('[data-preset="hus"]').click();assert page.locator('.sa-tile').count()==12
+ page.locator('#q').fill('easee');assert page.locator('.sa-group .sa-chip:visible').count()==1
+ page.locator('#q').fill('');page.locator('[data-style="nem"].sa-style').click();assert page.locator('#phone').get_attribute('data-style')=='nem'
+ assert page.locator('#slip-devices').inner_text().startswith('Growatt')
+ assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
  # Verify fresh mobile layout and accessible menu interactions.
  page.set_viewport_size({'width':390,'height':844});page.goto(BASE,wait_until='networkidle')
  page.screenshot(path='/tmp/wifihuset-mobile.png',full_page=True)

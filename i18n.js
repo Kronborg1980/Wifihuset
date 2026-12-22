@@ -48,6 +48,7 @@
     'Vidensbank': 'Knowledge',
     'Bag vurderingen': 'Our method',
     'Energi AI': 'Energy AI',
+    'Special-apps': 'Custom apps',
     'Hvad kan jeg spare?': 'What could I save?',
     'Hjælp til dit setup': 'Help with your setup',
     'Åbn menu': 'Open menu',
@@ -247,6 +248,8 @@
     // Language switch
     'Skift sprog': 'Change language'
   };
+  // A page can bring its own translations (apps-en.js) by loading them before this file.
+  Object.assign(EN, window.WH_EXTRA_EN || {});
 
   const PHRASES = {
     reviews: (shown, total) => lang === 'en' ? `${shown} of ${total} reviews` : `${shown} af ${total} gennemgange`,
